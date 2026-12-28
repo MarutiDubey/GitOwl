@@ -63,7 +63,7 @@ Follow this EXACT format structure:
 
 Diff:
 \`\`\`diff
-\${diff}
+${diff}
 \`\`\``;
 
   const startTime = Date.now();
@@ -82,9 +82,10 @@ Diff:
   const responseText = completion.text || "No review generated.";
   
   // Extract risk score from response if possible, otherwise default to Medium
+  const upperText = responseText.toUpperCase();
   let riskScore = "Medium";
-  if (responseText.includes("High")) riskScore = "High";
-  else if (responseText.includes("Low")) riskScore = "Low";
+  if (upperText.includes("[HIGH]")) riskScore = "High";
+  else if (upperText.includes("[LOW]")) riskScore = "Low";
 
   // Actually post the comment to GitHub
   await postCommentCallback(responseText);
