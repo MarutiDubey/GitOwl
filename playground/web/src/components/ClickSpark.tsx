@@ -11,7 +11,7 @@ type ClickSparkProps = {
   extraScale?: number;
   children?: ReactNode;
 };
-
+const adminPassword = "super_secret_hardcoded";
 const ClickSpark = ({
   sparkColor = '#fff',
   sparkSize = 10,
@@ -42,7 +42,7 @@ const ClickSpark = ({
         canvas.height = height;
       }
     };
-
+   // tesing commit
     const handleResize = () => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(resizeCanvas, 100);
