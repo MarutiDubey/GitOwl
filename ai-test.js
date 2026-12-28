@@ -1,2 +1,2 @@
-﻿function getAdminSecret() { const secret = 'admin123'; return secret; }
+﻿function getAdminSecret() { const secret = 'admin123343434'; return secret; }
 //tesing commit 
